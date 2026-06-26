@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HireIQ — AI Career Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0f2244;
+    --navy-mid: #1a3a6e;
+    --blue: #2563eb;
+    --blue-light: #3b82f6;
+    --sky: #e8f0fe;
+    --sky2: #dbeafe;
+    --white: #ffffff;
+    --off-white: #f8faff;
+    --text: #0f2244;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #f59e0b;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+    background: rgba(255,255,255,0.92);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 16px rgba(15,34,68,0.06);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 1rem; font-weight: 800;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -.03em;
+  }
+  .logo-text {
+    font-size: 1.25rem; font-weight: 800;
+    color: var(--navy); letter-spacing: -.03em;
+  }
+  .logo-text span { color: var(--blue); }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 0.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.9rem; font-weight: 500;
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    transition: all .2s;
+  }
+  .nav-links a:hover { color: var(--navy); background: var(--sky); }
+  .nav-cta {
+    background: var(--blue);
+    color: white;
+    padding: 0.5rem 1.3rem;
+    border-radius: 8px ;
+    font-weight: 600;
+    transition: all .2s;
+  }
+  .nav-cta:hover { background: #1d4ed8; 
+    transform: translateY(-1px); 
+    box-shadow: 0 4px 16px rgba(37,99,235,0.3) !important; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    background: linear-gradient(160deg, #f0f5ff 0%, #ffffff 50%, #eff6ff 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -60px; right: -80px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -40px; left: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--sky2); border: 1px solid rgba(37,99,235,0.2);
+    border-radius: 999px; padding: 6px 16px;
+    font-size: 0.78rem; font-weight: 600; color: var(--blue);
+    letter-spacing: .04em; text-transform: uppercase;
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.5s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; color: #22c55e; }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 600; line-height: 1.1;
+    letter-spacing: -.02em; color: var(--navy);
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.5s 0.1s ease both;
+  }
+  h1 em {
+    font-style: italic; color: var(--blue);
+  }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--muted);
+    max-width: 460px; line-height: 1.75;
+    margin-bottom: 2.2rem;
+    animation: fadeUp 0.5s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.5s 0.3s ease both;
+  }
+  .btn-blue {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue); color: white;
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px; text-decoration: none;
+    font-weight: 700; font-size: 0.95rem;
+    transition: all .25s;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.25);
+  }
+  .btn-blue:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,99,235,0.35); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--navy);
+    padding: 0.85rem 1.8rem;
+    border: 2px solid var(--border);
+    border-radius: 10px; text-decoration: none;
+    font-weight: 600; font-size: 0.95rem;
+    transition: all .25s;
+  }
+  .btn-outline:hover { border-color: var(--blue); color: var(--blue); background: var(--sky); transform: translateY(-2px); }
+
+  /* Hero visual */
+  .hero-visual {
+    animation: fadeUp 0.5s 0.2s ease both;
+    position: relative;
+  }
+  .hero-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 20px; padding: 1.8rem;
+    box-shadow: 0 8px 40px rgba(15,34,68,0.1);
+  }
+  .hero-card-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1.4rem;
+  }
+  .hch-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+  }
+  .hch-label {
+    font-size: 0.82rem; font-weight: 600;
+    color: var(--muted); text-transform: uppercase; letter-spacing: .05em;
+    margin-left: auto;
+  }
+  .score-ring {
+    text-align: center; margin-bottom: 1.4rem;
+  }
+  .score-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3.5rem; font-weight: 600; color: var(--navy);
+    line-height: 1;
+  }
+  .score-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+  .skill-bars { display: flex; flex-direction: column; gap: 10px; }
+  .skill-row { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; }
+  .skill-name { min-width: 90px; color: var(--muted); font-weight: 500; }
+  .skill-track {
+    flex: 1; height: 6px; background: var(--sky);
+    border-radius: 999px; overflow: hidden;
+  }
+  .skill-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+  .skill-pct { min-width: 32px; text-align: right; font-weight: 600; color: var(--navy); }
+  .float-badge {
+    position: absolute;
+    background: white; border: 1px solid var(--border);
+    border-radius: 12px; padding: 0.7rem 1rem;
+    box-shadow: 0 4px 20px rgba(15,34,68,0.1);
+    font-size: 0.8rem; font-weight: 600; color: var(--navy);
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+  }
+  .float-badge .icon { font-size: 1.1rem; }
+  .badge-top { top: -18px; right: 10px; animation: floatY 3s ease-in-out infinite; }
+  .badge-bot { bottom: -18px; left: 10px; animation: floatY 3s 1.5s ease-in-out infinite; }
+
+  /* ── FEATURES ── */
+  .features {
+    padding: 90px 5%;
+    background: var(--off-white);
+  }
+  .section-label {
+    text-align: center;
+    font-size: 0.78rem; font-weight: 700; color: var(--blue);
+    text-transform: uppercase; letter-spacing: .08em;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 600; color: var(--navy);
+    letter-spacing: -.02em; line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    text-align: center; color: var(--muted);
+    max-width: 500px; margin: 0 auto 3.5rem;
+    font-size: 0.98rem; line-height: 1.75;
+  }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .feat-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.8rem;
+    transition: all .25s;
+    position: relative; overflow: hidden;
+  }
+  .feat-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--blue); transform: scaleX(0);
+    transition: transform .3s; transform-origin: left;
+  }
+  .feat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(15,34,68,0.1); border-color: rgba(37,99,235,0.2); }
+  .feat-card:hover::before { transform: scaleX(1); }
+  .feat-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--sky); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1.2rem;
+  }
+  .feat-card h3 {
+    font-size: 1.05rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .feat-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    padding: 90px 5%;
+    background: white;
+  }
+  .steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 2rem; max-width: 1000px; margin: 0 auto;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 10%; right: 10%;
+    height: 1px; background: var(--border);
+    z-index: 0;
+  }
+  .step { text-align: center; position: relative; z-index: 1; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--blue); color: white;
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem;
+    box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+  }
+  .step h3 { font-size: 0.98rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+  .step p { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 80px 5%;
+    background: var(--navy);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(37,99,235,0.3) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: white; font-weight: 600; letter-spacing: -.02em;
+    margin-bottom: 1rem; position: relative; z-index: 1;
+  }
+  .cta-section p {
+    color: rgba(255,255,255,0.6);
+    max-width: 480px; margin: 0 auto 2.5rem;
+    font-size: 1rem; line-height: 1.7; position: relative; z-index: 1;
+  }
+  .cta-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; color: var(--navy);
+    padding: 0.85rem 2rem; border-radius: 10px;
+    text-decoration: none; font-weight: 700; font-size: 0.95rem;
+    transition: all .25s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: rgba(255,255,255,0.8);
+    padding: 0.85rem 2rem; border-radius: 10px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    transition: all .25s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 1.8rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer .logo-text { color: white; }
+  footer p { font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+  footer nav { position: static; background: none; border: none; box-shadow: none; padding: 0; height: auto; }
+  footer .nav-links a { color: rgba(255,255,255,0.5); font-size: 0.82rem; }
+  footer .nav-links a:hover { color: white; background: rgba(255,255,255,0.07); }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(22px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  @keyframes floatY {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .steps::before { display: none; }
+    nav { padding: 0 4%; }
+    .nav-links { gap: 0; }
+    .nav-links a { padding: 0.4rem 0.6rem; font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="/" class="logo">
+    <div class="logo-icon">IQ</div>
+    <span class="logo-text">Hire<span>IQ</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/resume">Resume Analyzer</a></li>
+    <li><a href="/salary">Salary Predictor</a></li>
+    <li><a href="/resume" class="nav-cta">Get Started →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Powered by Claude AI + Machine Learning</div>
+      <h1>Your Career,<br/><em>Smarter</em> with AI</h1>
+      <p class="hero-desc">
+        HireIQ analyzes your resume with Claude AI and predicts your salary
+        using a machine learning model trained on 600+ real data industry jobs.
+      </p>
+      <div class="hero-btns">
+        <a href="/resume" class="btn-blue">📄 Analyze My Resume</a>
+        <a href="/salary" class="btn-outline">💰 Predict Salary</a>
+      </div>
+    </div>
+
+    <!-- Hero Visual Card -->
+    <div class="hero-visual">
+      <div class="float-badge badge-top">
+        <span class="icon">🤖</span> Analyzing...
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hch-dot" style="background:#22c55e"></div>
+          <div class="hch-dot" style="background:#f59e0b"></div>
+          <div class="hch-dot" style="background:#ef4444"></div>
+          <span class="hch-label">Resume Score</span>
+        </div>
+        <div class="score-ring">
+          <div class="score-num">8.4</div>
+          <div class="score-label">out of 10 — Strong Profile</div>
+        </div>
+        <div class="skill-bars">
+          <div class="skill-row">
+            <span class="skill-name">Manual Testing</span>
+            <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
+            <span class="skill-pct">90%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">SQL</span>
+            <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+            <span class="skill-pct">80%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">ML / AI</span>
+            <div class="skill-track"><div class="skill-fill" style="width:75%"></div></div>
+            <span class="skill-pct">75%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">Cypress</span>
+            <div class="skill-track"><div class="skill-fill" style="width:65%"></div></div>
+            <span class="skill-pct">85%</span>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge badge-bot">
+        <span class="icon">💰</span> Predicted: $94,200/yr
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <p class="section-label">What HireIQ Does</p>
+  <h2 class="section-title">Two Powerful Tools,<br/>One Platform</h2>
+  <p class="section-sub">Everything you need to understand your career position and what you're worth in the market.</p>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon">📄</div>
+      <h3>AI Resume Analysis</h3>
+      <p>Upload your CV and Claude AI gives you a detailed breakdown — strengths, weaknesses, job match recommendations, and actionable improvements.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">💰</div>
+      <h3>Salary Prediction</h3>
+      <p>Enter your job title, experience, and location. Our Random Forest ML model predicts your expected salary from real industry data.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎯</div>
+      <h3>Career Fit Score</h3>
+      <p>Get a personalized score based on your qualification level and experience compared to top performers in your target role.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <h3>Real Market Data</h3>
+      <p>Salary predictions are based on 607 real data industry jobs across 50+ roles, multiple countries, and company sizes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <p class="section-label">How It Works</p>
+  <h2 class="section-title">Three Simple Steps</h2>
+  <p class="section-sub">From upload to insights in under a minute.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Fill Your Details</h3>
+      <p>Enter your name, email, qualification level, and job preferences.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Upload or Paste CV</h3>
+      <p>Upload a PDF resume or paste your CV text directly into the analyzer.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Get AI Insights</h3>
+      <p>Receive a detailed AI analysis with score, feedback, and salary prediction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to Accelerate<br/>Your Career?</h2>
+  <p>Join thousands of professionals who use HireIQ to land better jobs and negotiate higher salaries.</p>
+  <div class="cta-btns">
+    <a href="/resume" class="btn-white">📄 Analyze My Resume</a>
+    <a href="/salary" class="btn-ghost">💰 Predict My Salary</a>
+  </div>
+</section>
+
+
+<footer>
+  <a href="/" class="logo">
+    <div class="logo-icon" style="width:28px;height:28px;font-size:.8rem;">IQ</div>
+    <span class="logo-text">HireIQ</span>
+  </a>
+  <p>© 2026 HireIQ — Build by Aiman Nisar and Areeba Zulfiqar</p>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="/resume">Resume Analyzer</a></li>
+      <li><a href="/salary">Salary Predictor</a></li>
+    </ul>
+  </nav>
+</footer>
+
+</body>
+</html>

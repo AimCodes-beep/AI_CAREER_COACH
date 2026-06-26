@@ -1,0 +1,14 @@
+scikit-learn
+anthropic
+flask
+pandas
+numpy 
+matplotlib
+joblib
+requests
+nltk
+groq
+psycopg2-binary
+python-dotenv
+seaborn
+dotenv
